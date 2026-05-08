@@ -1,0 +1,95 @@
+@import "tailwindcss";
+
+:root {
+  --background: #020205;
+  --foreground: #f8fafc;
+  --accent: #00f2ff;
+  --accent-glow: rgba(0, 242, 255, 0.5);
+  --secondary: #7000ff;
+  --secondary-glow: rgba(112, 0, 255, 0.4);
+  --glass: rgba(10, 10, 18, 0.7);
+  --glass-border: rgba(255, 255, 255, 0.08);
+  --neon-cyan: #00f2ff;
+  --neon-purple: #bc13fe;
+  --neon-blue: #04d9ff;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-accent: var(--accent);
+  --color-secondary: var(--secondary);
+  --color-glass: var(--glass);
+  --color-glass-border: var(--glass-border);
+  
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+
+  --animate-pulse-glow: pulse-glow 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-spin-slow: spin 8s linear infinite;
+}
+
+@keyframes pulse-glow {
+  0%, 100% { opacity: 1; filter: drop-shadow(0 0 5px var(--accent-glow)); }
+  50% { opacity: 0.8; filter: drop-shadow(0 0 15px var(--accent-glow)); }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-15px); }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+.glass {
+  background: var(--glass);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--glass-border);
+}
+
+.neon-border {
+  border: 1px solid var(--accent);
+  box-shadow: 0 0 15px var(--accent-glow);
+}
+
+.neon-text {
+  text-shadow: 0 0 10px var(--accent-glow);
+}
+
+.mesh-gradient {
+  background-color: #020205;
+  background-image: 
+    radial-gradient(at 0% 0%, rgba(112, 0, 255, 0.15) 0px, transparent 50%),
+    radial-gradient(at 100% 0%, rgba(0, 242, 255, 0.15) 0px, transparent 50%),
+    radial-gradient(at 50% 100%, rgba(112, 0, 255, 0.1) 0px, transparent 50%);
+}
+
+/* Custom scrollbar for that IDE feel */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
